@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>مساعد المحتوى — مكتبة الشروحات</title>
+<meta name="description" content="مساعد عربي يجاوب على أسئلتك في الفوتوشوب وإليستريتور والتصميم والمونتاج والبرمجة، من مكتبة محتوى داخل الموقع.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M32 12l5.6 13.2L51 30l-13.4 4.8L32 48l-5.6-13.2L13 30l13.4-4.8z' fill='%23d8b566'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34" height="34"><path d="M24 5l4.6 11.4L40 21l-11.4 4.6L24 37l-4.6-11.4L8 21l11.4-4.6z" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d79a"/><stop offset="1" stop-color="#b8923f"/></linearGradient></defs></svg>
+      </span>
+      <div class="titles">
+        <h1>مساعد المحتوى</h1>
+        <p id="tagline">إجابات من مكتبة الشروحات، مش من الإنترنت</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" role="tab" aria-selected="true" data-view="chat">المساعد</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="logo">مولّد اللوجو</button>
+    </nav>
+  </header>
+
+  <main id="view-chat" class="view is-active">
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div class="composer">
+      <form id="chat-form" autocomplete="off">
+        <input id="q" type="text" name="q" placeholder="اكتب سؤالك… مثال: إزاي أشيل خلفية صورة؟" aria-label="سؤالك" enterkeyhint="send">
+        <button type="submit" class="send" aria-label="إرسال">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="hint">الإجابات بتتكوّن من مكتبة المحتوى اللي في الموقع. لو السؤال مش موجود فيها، المساعد هيقولك.</p>
+    </div>
+  </main>
+
+  <main id="view-logo" class="view">
+    <div class="logo-wrap">
+      <div class="logo-form">
+        <label class="field">
+          <span>اسم العلامة</span>
+          <input id="brand-name" type="text" maxlength="28" placeholder="مثال: قهوة الياسمين" value="مذاق">
+        </label>
+        <label class="field">
+          <span>سطر تحت الاسم (اختياري)</span>
+          <input id="brand-tag" type="text" maxlength="34" placeholder="مثال: محمصة قهوة مختصة" value="قهوة مختصة">
+        </label>
+
+        <div class="field">
+          <span>الشكل</span>
+          <div class="shapes" id="shapes" role="group" aria-label="الشكل">
+            <button type="button" class="shape is-active" data-shape="star" aria-label="نجمة">
+              <svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 3l3.6 9L29 15l-9.4 3L16 27l-3.6-9L3 15l9.4-3z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="shape" data-shape="diamond" aria-label="معين">
+              <svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 3l13 13-13 13L3 16z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="shape" data-shape="circle" aria-label="دايرة">
+              <svg viewBox="0 0 32 32" width="22" height="22"><circle cx="16" cy="16" r="13" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="shape" data-shape="hex" aria-label="سداسي">
+              <svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="shape" data-shape="shield" aria-label="درع">
+              <svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 3l11 4v9c0 6-4.6 10.6-11 13C9.6 26.6 5 22 5 16V7z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="shape" data-shape="square" aria-label="مربع">
+              <svg viewBox="0 0 32 32" width="22" height="22"><rect x="4" y="4" width="24" height="24" rx="7" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>اللون</span>
+          <div class="swatches" id="swatches" role="group" aria-label="اللون">
+            <button type="button" class="sw is-active" data-color="#c9a24a" style="--c:#c9a24a" aria-label="ذهبي"></button>
+            <button type="button" class="sw" data-color="#5b8def" style="--c:#5b8def" aria-label="أزرق"></button>
+            <button type="button" class="sw" data-color="#2fa37a" style="--c:#2fa37a" aria-label="أخضر"></button>
+            <button type="button" class="sw" data-color="#d1566b" style="--c:#d1566b" aria-label="أحمر"></button>
+            <button type="button" class="sw" data-color="#8a6fe0" style="--c:#8a6fe0" aria-label="بنفسجي"></button>
+            <button type="button" class="sw" data-color="#1d2129" style="--c:#1d2129" aria-label="أسود"></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>الخلفية</span>
+          <div class="toggle" id="bg-toggle" role="group" aria-label="الخلفية">
+            <button type="button" class="is-active" data-bg="light">فاتحة</button>
+            <button type="button" data-bg="dark">غامقة</button>
+          </div>
+        </div>
+
+        <div class="logo-actions">
+          <button type="button" id="dl-svg" class="btn primary">تحميل SVG</button>
+          <button type="button" id="dl-png" class="btn">تحميل PNG</button>
+        </div>
+        <p class="hint">الشعار بيتولّد كملف Vector جوه المتصفح، من غير إنترنت ومن غير رفع أي بيانات.</p>
+      </div>
+
+      <div class="logo-preview">
+        <div id="logo-canvas" class="canvas" aria-label="معاينة الشعار"></div>
+      </div>
+    </div>
+  </main>
+
+</div>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
