@@ -227,6 +227,16 @@
     }
   }
 
+  function luminance(hex) {
+    var h = String(hex).replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var r = parseInt(h.slice(0, 2), 16) / 255,
+      g = parseInt(h.slice(2, 4), 16) / 255,
+      b = parseInt(h.slice(4, 6), 16) / 255;
+    function f(c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+
   function escapeXml(s) {
     return String(s).replace(/[<>&"']/g, function (c) {
       return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c];
@@ -243,12 +253,12 @@
     var letter = name.replace(/^ال/, "").charAt(0) || name.charAt(0);
     var size = name.length > 18 ? 42 : name.length > 12 ? 50 : 58;
     var cy = 232, r = 108;
-    var letterColor = light ? "#fdfbf5" : "#0d1016";
+    var letterColor = luminance(L.color) > 0.35 ? "#141821" : "#ffffff";
     var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="' + escapeXml(name) + '">';
     s += '<rect width="600" height="600" fill="' + bg + '"/>';
     s += '<circle cx="300" cy="232" r="150" fill="' + L.color + '" opacity="' + (light ? ".08" : ".14") + '"/>';
     s += markSvg(300, cy, r, L.color);
-    s += '<text x="300" y="' + (cy + 2) + '" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="' + (r * 0.86) + '" font-weight="700" fill="' + letterColor + '">' + escapeXml(letter) + "</text>";
+    s += '<text x="300" y="' + (cy + 2) + '" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="' + (r * 0.95) + '" font-weight="700" fill="' + letterColor + '">' + escapeXml(letter) + "</text>";
     s += '<text x="300" y="' + (452) + '" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="' + size + '" font-weight="700" fill="' + ink + '" letter-spacing="0.5">' + escapeXml(name) + "</text>";
     if (tag) {
       s += '<line x1="240" y1="' + 480 + '" x2="360" y2="' + 480 + '" stroke="' + L.color + '" stroke-width="2" opacity=".55"/>';
