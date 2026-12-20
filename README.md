@@ -69,3 +69,5 @@ python3 -m http.server 8080
 ## النشر
 
 GitHub Pages من الفرع `main` والمجلد `root`. أي تعديل في `data.json` بيظهر بعد دقيقة تقريبًا.
+
+لو عدّلت `search.js` أو `app.js` أو `styles.css`، غيّر رقم النسخة في آخر اللينك جوه `index.html` (`search.js?v=...`) عشان المتصفح يجيب النسخة الجديدة بدل المحفوظة.
