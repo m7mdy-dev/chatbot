@@ -248,7 +248,7 @@
     s += '<rect width="600" height="600" fill="' + bg + '"/>';
     s += '<circle cx="300" cy="232" r="150" fill="' + L.color + '" opacity="' + (light ? ".08" : ".14") + '"/>';
     s += markSvg(300, cy, r, L.color);
-    s += '<text x="300" y="' + (cy + r * 0.34) + '" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="' + (r * 0.92) + '" font-weight="700" fill="' + letterColor + '">' + escapeXml(letter) + "</text>";
+    s += '<text x="300" y="' + (cy + 2) + '" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="' + (r * 0.86) + '" font-weight="700" fill="' + letterColor + '">' + escapeXml(letter) + "</text>";
     s += '<text x="300" y="' + (452) + '" text-anchor="middle" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="' + size + '" font-weight="700" fill="' + ink + '" letter-spacing="0.5">' + escapeXml(name) + "</text>";
     if (tag) {
       s += '<line x1="240" y1="' + 480 + '" x2="360" y2="' + 480 + '" stroke="' + L.color + '" stroke-width="2" opacity=".55"/>';
