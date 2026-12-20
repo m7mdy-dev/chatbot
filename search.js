@@ -264,6 +264,7 @@
     }
 
     var article = index.articles[best.doc.ai];
+    var picked = [best.doc.si];
     var sections = [article.sections[best.doc.si]];
     // قسم تانٍ من نفس المقال لو قريب في الصلة
     var second = null;
@@ -273,20 +274,34 @@
       var r2 = scoreDoc(index, d2, q.weighted);
       if (r2.score > (second ? second.raw : 0)) second = { raw: r2.score, si: d2.si };
     }
-    if (second && second.raw >= best.raw * 0.55) sections.push(article.sections[second.si]);
+    if (second && second.raw >= best.raw * 0.55) {
+      picked.push(second.si);
+      picked.sort(function (a, b) { return a - b; });
+      sections = picked.map(function (si) { return article.sections[si]; });
+    }
 
     // مقالات ذات صلة
     var related = [];
     var used = {};
     used[article.id] = 1;
     var scored = index.docs.map(function (d) {
-      return { d: d, s: scoreDoc(index, d, q.weighted).score };
+      var sc = scoreDoc(index, d, q.weighted).score;
+      if (sc && index.articles[d.ai].cat === article.cat) sc *= 1.6;
+      return { d: d, s: sc };
     }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
     for (var k = 0; k < scored.length && related.length < 3; k++) {
       var a2 = index.articles[scored[k].d.ai];
-      if (used[a2.id]) continue;
+      if (used[a2.id] || a2.cat !== article.cat) continue;
       used[a2.id] = 1;
       related.push({ id: a2.id, title: a2.title, cat: a2.cat });
+    }
+    if (related.length < 2) {
+      for (var k2 = 0; k2 < scored.length && related.length < 3; k2++) {
+        var a3 = index.articles[scored[k2].d.ai];
+        if (used[a3.id]) continue;
+        used[a3.id] = 1;
+        related.push({ id: a3.id, title: a3.title, cat: a3.cat });
+      }
     }
 
     return {
